@@ -1,6 +1,6 @@
 /* Janush Construction & Interiors
    Palette: limewash, indigo ink, brass, oxide green, teak. Memorable element: hand-laid tile geometry in the hero. */
-:root{--lime:#ECEAE3;--lime2:#E2DED3;--grout:#CFC8BA;--ink:#151B2E;--ink2:#1E2640;--brass:#B98A3E;--brass2:#9C7230;--green:#35544A;--teak:#7A4B2A;--text:#22263A;--mute:#5E6170;--rule:#D3CDBF}
+:root{--lime:#ECEAE3;--lime2:#E2DED3;--grout:#CFC8BA;--ink:#262320;--ink2:#35312C;--brass:#B98A3E;--brass2:#9C7230;--green:#35544A;--teak:#7A4B2A;--text:#2B2723;--mute:#6A635A;--rule:#D3CDBF}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'Source Serif 4',Georgia,serif;font-size:17px;line-height:1.7;color:var(--text);background:var(--lime)}
@@ -15,16 +15,16 @@ a{color:inherit}
 .pad{padding:96px 0}
 @media(max-width:700px){.pad{padding:64px 0}body{font-size:16.5px}}
 .lede{font-size:1.15rem;color:var(--mute);margin-top:18px}
-.on-ink{background:var(--ink);color:#C9CCD6}
+.on-ink{background:var(--ink);color:#D8D1C6}
 .on-ink h1,.on-ink h2,.on-ink h3{color:var(--lime)}
-.on-ink .lede{color:#A9ADBB}
+.on-ink .lede{color:#B9B1A5}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--lime);padding:15px 26px;border:0;border-radius:2px;font-size:.98rem;font-weight:500;text-decoration:none;cursor:pointer;letter-spacing:.01em}
 .btn:hover{background:var(--ink2)}
 .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
 .btn.line:hover{background:var(--ink);color:var(--lime)}
 .on-ink .btn{background:var(--brass);color:var(--ink)}
 .on-ink .btn:hover{background:#C99A4C}
-.on-ink .btn.line{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 1.5px #59607a}
+.on-ink .btn.line{background:transparent;color:var(--lime);box-shadow:inset 0 0 0 1.5px #6C655C}
 .on-ink .btn.line:hover{box-shadow:inset 0 0 0 1.5px var(--lime)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 .ph-note{background:var(--brass);color:var(--ink);font:500 .78rem/1.4 'Outfit',sans-serif;padding:7px 16px;text-align:center}
@@ -68,7 +68,7 @@ nav.main .btn{padding:11px 20px;color:var(--lime)}
 .duo{display:grid;grid-template-columns:1fr 1fr}
 .duo>a{display:flex;flex-direction:column;justify-content:space-between;gap:48px;min-height:440px;padding:56px 48px;text-decoration:none;position:relative}
 .duo .int{background:var(--lime2);color:var(--text)}
-.duo .con{background:var(--ink);color:#C9CCD6}
+.duo .con{background:var(--ink);color:#D8D1C6}
 .duo .con h2{color:var(--lime)}
 .duo svg.ic{width:76px;height:76px}
 .duo ul{list-style:none;margin-top:18px;font:300 1.02rem/1.9 'Outfit',sans-serif}
@@ -88,7 +88,7 @@ nav.main .btn{padding:11px 20px;color:var(--lime)}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:52px}
 .three h3{position:relative;padding-top:24px;margin-bottom:10px}
 .three h3:before{content:"";position:absolute;top:0;left:0;width:12px;height:12px;background:var(--brass)}
-.three p{color:#A9ADBB;font-size:1rem}
+.three p{color:#B9B1A5;font-size:1rem}
 @media(max-width:800px){.three{grid-template-columns:1fr;gap:34px}}
 
 /* process */
@@ -135,12 +135,12 @@ details p{padding:0 0 24px;color:var(--mute)}
 .contact .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start}
 .reach{margin-top:34px;display:grid;gap:18px;font-family:'Outfit',sans-serif}
 .reach a{text-decoration:none;color:var(--lime);font-size:1.25rem;font-weight:300}
-.reach small{display:block;color:#8F94A6;font-size:.85rem}
+.reach small{display:block;color:#9D9589;font-size:.85rem}
 form.enq{background:var(--lime);color:var(--text);padding:44px;display:grid;gap:22px}
 form.enq h3{font-weight:400;font-size:1.5rem;color:var(--ink)}
 .fld label{display:block;font-size:.82rem;color:var(--mute);margin-bottom:4px}
 .fld input,.fld select,.fld textarea{width:100%;border:0;border-bottom:1.5px solid #B9B3A6;background:transparent;padding:8px 0 10px;font:400 1.05rem 'Source Serif 4',Georgia,serif;color:var(--ink);border-radius:0;appearance:none}
-.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23151B2E' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23262320' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 .hp{position:absolute;left:-9999px}
@@ -150,19 +150,19 @@ form.enq h3{font-weight:400;font-size:1.5rem;color:var(--ink)}
 @media(max-width:900px){.contact .wrap{grid-template-columns:1fr;gap:44px}form.enq{padding:28px 22px}.two{grid-template-columns:1fr}}
 
 /* footer */
-footer{background:var(--ink);color:#8F94A6;padding:72px 0 110px;font:400 .95rem/1.8 'Outfit',sans-serif}
+footer{background:var(--ink);color:#9D9589;padding:72px 0 110px;font:400 .95rem/1.8 'Outfit',sans-serif}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px}
 footer .logo svg{height:64px}
 footer h4{color:var(--lime);font-weight:500;margin-bottom:10px}
 footer a{display:block;text-decoration:none}footer a:hover{color:var(--lime)}
-footer .legal{margin-top:56px;padding-top:22px;border-top:1px solid #2C3450;font-size:.82rem}
+footer .legal{margin-top:56px;padding-top:22px;border-top:1px solid #3E3934;font-size:.82rem}
 @media(min-width:1081px){footer{padding-bottom:40px}}
 @media(max-width:800px){footer .cols{grid-template-columns:1fr 1fr}footer .cols>div:first-child{grid-column:1/-1}}
 
 /* mobile action bar */
 .bar{display:none}
 @media(max-width:1080px){.bar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--ink);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
- .bar a{display:flex;align-items:center;justify-content:center;height:46px;text-decoration:none;font:500 .92rem 'Outfit',sans-serif;color:var(--lime);box-shadow:inset 0 0 0 1px #3A4260;border-radius:2px}
+ .bar a{display:flex;align-items:center;justify-content:center;height:46px;text-decoration:none;font:500 .92rem 'Outfit',sans-serif;color:var(--lime);box-shadow:inset 0 0 0 1px #4B453E;border-radius:2px}
  .bar a.q{background:var(--brass);color:var(--ink);box-shadow:none}}
 .crumbs{font:400 .88rem 'Outfit',sans-serif;color:var(--mute);margin-bottom:22px}.crumbs a{text-decoration:none;color:var(--brass2)}
 
@@ -171,7 +171,7 @@ footer .legal{margin-top:56px;padding-top:22px;border-top:1px solid #2C3450;font
 ul.combo{list-style:none;border-top:1px solid var(--rule)}
 ul.combo li{padding:20px 0;border-bottom:1px solid var(--rule);color:var(--mute);font-size:1rem}
 ul.combo b{display:block;font:500 1.1rem 'Outfit',sans-serif;color:var(--ink);margin-bottom:4px}
-.on-ink .three p{color:#A9ADBB}
+.on-ink .three p{color:#B9B1A5}
 @media(max-width:900px){.split2{grid-template-columns:1fr;gap:36px}}
 @media(max-width:1020px) and (min-width:1081px){nav.main{gap:18px;font-size:.88rem}}
 
@@ -205,3 +205,17 @@ dl.facts a{color:var(--brass2)}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn[disabled]{opacity:.6;cursor:wait}
 .reach span{color:var(--lime);font:300 1.1rem 'Outfit',sans-serif}
+
+/* 2-step form */
+form.enq fieldset{border:0;display:grid;gap:22px;min-width:0}
+form.enq legend{display:block;margin-bottom:4px}
+form.enq legend h3{margin-bottom:2px}
+form.enq .step[hidden]{display:none}
+.stepbar{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.stepbar span{height:3px;background:var(--grout)}
+.stepbar span.on{background:var(--brass)}
+form.enq:not(.stepped) .stepbar{display:none}
+.on-ink form.enq .btn{background:var(--ink);color:var(--lime)}
+.on-ink form.enq .btn:hover{background:var(--ink2)}
+.on-ink form.enq .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.on-ink form.enq .btn.line:hover{background:var(--ink);color:var(--lime)}

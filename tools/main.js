@@ -31,11 +31,29 @@
   if (!f) return;
   var m = document.getElementById('msg'), btn = f.querySelector('button[type=submit]');
   function show(kind, text) { m.className = 'msg ' + kind; m.textContent = text; }
+  function clear() { m.className = 'msg'; m.textContent = ''; }
+  var steps = f.querySelectorAll('.step'), bars = f.querySelectorAll('.stepbar span'), cur = 1;
+  f.classList.add('stepped');
+  function go(n) {
+    cur = n;
+    steps.forEach(function (s) { s.hidden = Number(s.dataset.step) !== n; });
+    bars.forEach(function (b, i) { b.classList.toggle('on', i < n); });
+    var first = f.querySelector('.step[data-step="' + n + '"] input, .step[data-step="' + n + '"] select');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function step1ok() {
+    if (!f.name.value.trim()) { show('err', 'Enter your name.'); f.name.focus(); return false; }
+    if (f.phone.value.replace(/\D/g, '').length < 10) { show('err', 'Enter a 10-digit phone number.'); f.phone.focus(); return false; }
+    clear(); return true;
+  }
+  go(1);
+  f.querySelector('.next').addEventListener('click', function () { if (step1ok()) go(2); });
+  f.querySelector('.back').addEventListener('click', function () { clear(); go(1); });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (cur === 1) { if (step1ok()) go(2); return; }
+    if (!step1ok()) { go(1); step1ok(); return; }
     var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
-    if (!d.name) { show('err', 'Enter your name.'); f.name.focus(); return; }
-    if (d.phone.replace(/\D/g, '').length < 10) { show('err', 'Enter a 10-digit phone number.'); f.phone.focus(); return; }
     var detail = [src.utm_source, src.utm_medium, src.utm_campaign].filter(Boolean).join(' / ');
     var payload = {
       customer_name: d.name,
@@ -58,7 +76,7 @@
       headers: { 'Content-Type': 'application/json', apikey: cfg.key },
       body: JSON.stringify({ payload: payload })
     }).then(function (r) {
-      if (r.ok) { show('ok', 'Request sent. We will call you within one working day.'); f.reset(); return; }
+      if (r.ok) { f.reset(); go(1); show('ok', 'Request sent. We will call you within one working day.'); return; }
       return r.json().then(function (j) {
         var msg = (j && j.message) || '';
         show('err', /^(Please|Too many|We are receiving)/.test(msg) ? msg : 'Request not sent. Call or WhatsApp us on ' + cfg.phone + '.');

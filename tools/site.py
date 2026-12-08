@@ -29,7 +29,7 @@ LOGO_LIGHT = open(os.path.join(LOGO, "logo-on-light.svg")).read()
 LOGO_DARK = open(os.path.join(LOGO, "logo-on-dark.svg")).read()
 
 # ---------- tiles ----------
-I,B,G,T,Lm,L2 = "#151B2E","#B98A3E","#35544A","#7A4B2A","#ECEAE3","#DCD6C9"
+I,B,G,T,Lm,L2 = "#262320","#B98A3E","#35544A","#7A4B2A","#ECEAE3","#DCD6C9"
 DEFS = f"""<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="t-a" viewBox="0 0 100 100"><rect width="100" height="100" fill="{Lm}"/><path d="M0 0h50A50 50 0 0 1 0 50z" fill="{I}"/><path d="M100 0v50A50 50 0 0 1 50 0z" fill="{G}"/><path d="M100 100h-50A50 50 0 0 1 100 50z" fill="{I}"/><path d="M0 100v-50A50 50 0 0 1 50 100z" fill="{G}"/><circle cx="50" cy="50" r="7" fill="{B}"/></symbol>
 <symbol id="t-b" viewBox="0 0 100 100"><rect width="100" height="100" fill="{I}"/><path d="M50 8L92 50 50 92 8 50z" fill="{B}"/><path d="M50 28L72 50 50 72 28 50z" fill="{I}"/><circle cx="50" cy="50" r="6" fill="{Lm}"/></symbol>
@@ -131,7 +131,7 @@ def footer():
 </div>
 <div class="legal">{S['brand']} is a brand of {S['legal']} · CIN {S['cin']} · GSTIN {S['gstin']}<br>&copy; 2026 {S['legal']} · Page updated {S['updated']}</div>
 </div></footer>
-<nav class="bar" aria-label="Quick contact"><a href="tel:{S['phone_tel']}">Call</a><a href="https://wa.me/{S['whatsapp']}" rel="noopener">WhatsApp</a><a class="q" href="#quote">Get a quote</a></nav>
+<nav class="bar" aria-label="Quick contact"><a href="tel:{S['phone_tel']}">Call</a><a href="{wa()}" rel="noopener">WhatsApp</a><a class="q" href="#quote">Get a quote</a></nav>
 <script>window.JANUSH={json.dumps({"url":SUPA_URL,"key":SUPA_KEY,"phone":S["phone"],"live":MODE=="prod"})}</script>
 <script src="{asset('main.js')}" defer></script>
 </body></html>
@@ -146,23 +146,28 @@ def quote(title, sub, default="Not sure yet"):
 <div><h2>{title}</h2><p class="lede">{sub}</p>
 <div class="reach">
 <div><small>Call</small><a href="tel:{S['phone_tel']}">{S['phone']}</a></div>
-<div><small>WhatsApp</small><a href="https://wa.me/{S['whatsapp']}" rel="noopener">Message us on WhatsApp</a></div>
+<div><small>WhatsApp</small><a href="{wa()}" rel="noopener">Message us on WhatsApp</a></div>
 <div><small>Email</small><a href="mailto:{S['email']}">{S['email']}</a></div>
 <div><small>Hours</small><span>{S['hours']}</span></div>
 </div></div>
 <form class="enq" id="enq" novalidate>
-<h3>Request a quote</h3>
-<div class="two"><div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="150"></div>
-<div class="fld"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div></div>
+<div class="stepbar" aria-hidden="true"><span class="on"></span><span></span></div>
+<fieldset class="step" data-step="1"><legend><h3>Get a free quote</h3><span class="fine">Step 1 of 2 · takes 30 seconds</span></legend>
+<div class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required maxlength="150"></div>
+<div class="fld"><label for="f-phone">Phone or WhatsApp</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20"></div>
+<div class="fld"><label for="f-loc">Area in Chennai</label><input id="f-loc" name="location" placeholder="For example, Mogappair" maxlength="200"></div>
+<div><button class="btn next" type="button">Continue</button></div>
+</fieldset>
+<fieldset class="step" data-step="2"><legend><h3>About your project</h3><span class="fine">Step 2 of 2 · all optional</span></legend>
 <div class="two"><div class="fld"><label for="f-svc">What do you need?</label><select id="f-svc" name="service">{o}</select></div>
 <div class="fld"><label for="f-prop">Property type</label><select id="f-prop" name="property">{p}</select></div></div>
-<div class="two"><div class="fld"><label for="f-loc">Project location</label><input id="f-loc" name="location" placeholder="Area in Chennai" maxlength="200"></div>
-<div class="fld"><label for="f-email">Email (optional)</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254"></div></div>
-<div class="fld"><label for="f-msg">About your project</label><textarea id="f-msg" name="message" rows="3" placeholder="Size, rooms, timeline" maxlength="2000"></textarea></div>
+<div class="fld"><label for="f-msg">Size, rooms, timeline</label><textarea id="f-msg" name="message" rows="3" maxlength="2000"></textarea></div>
+<div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254"></div>
+<div class="actions" style="margin-top:4px"><button class="btn" type="submit">Request a quote</button><button class="btn line back" type="button">Back</button></div>
+</fieldset>
 <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-<div><button class="btn" type="submit">Request a quote</button></div>
 <div class="msg" id="msg" role="status" aria-live="polite"></div>
-<p class="fine">We reply within one working day. Your details are used only to respond to this request. See our <a href="{L('/privacy')}">privacy policy</a>.</p>
+<p class="fine">No spam calls. We call only about your enquiry, within one working day. See our <a href="{L('/privacy')}">privacy policy</a>.</p>
 </form></div></section>
 """
 
@@ -211,6 +216,13 @@ def crumb_html(items):
     return '<nav class="crumbs" aria-label="Breadcrumb">' + " / ".join(parts) + "</nav>"
 
 pages = {}
+CUR = {"svc": None}
+from urllib.parse import quote as uq
+def wa():
+    t = f"Hi Janush Interiors, I'm interested in {CUR['svc'].lower()} for my home. Please call me." if CUR['svc'] else "Hi Janush Interiors, I'm interested in interiors for my home. Please call me."
+    if CUR['svc']=="Interiors with smart home": t="Hi Janush Interiors, I'm interested in smart home interiors. Please call me."
+    if CUR['svc']=="Office and shop interiors": t="Hi Janush Interiors, I'm interested in interiors for my office or shop. Please call me."
+    return f"https://wa.me/{S['whatsapp']}?text={uq(t)}"
 def page(path, content): pages[path] = content
 
 # ---------- HOME ----------
@@ -267,6 +279,7 @@ page("/services", hub)
 
 # ---------- SERVICE PAGES ----------
 for s in SERVICES:
+    CUR["svc"] = s["name"]
     path = "/" + s["slug"]
     others = [o for o in SERVICES if o["key"] != s["key"]][:3] if s["key"] not in ("smart",) else [o for o in SERVICES if o["key"] in ("ceiling","full","office")]
     rel = "".join(f'<a href="{L("/"+o["slug"])}">{tile(*o["tile"])}<span><b>{o["name"]}</b>{o["short"]}</span></a>' for o in others)
@@ -306,6 +319,7 @@ for s in SERVICES:
 """ + footer()
     page(path, t)
 
+CUR["svc"] = None
 # ---------- PROJECTS (noindex until photos are added) ----------
 pr = head("Interior Projects in Chennai | Janush Interiors","Interior projects by Janush Interiors in Chennai. Photos and details are added as each project is handed over.","/projects", crumbs_ld([("Projects","/projects")]), noindex=True, page="Projects")
 pr += header("/projects") + f"""
