@@ -21,8 +21,8 @@ SITE = {
 }
 
 # Areas: TODO confirm the localities you actually want to serve.
-AREAS = ["OMR", "ECR", "Velachery", "Tambaram", "Porur", "Anna Nagar", "Adyar",
-         "T. Nagar", "Medavakkam", "Sholinganallur", "Perungudi", "Padur and Kelambakkam"]
+AREAS = ["Mogappair", "Anna Nagar", "Ambattur", "Padi", "Nolambur", "Thirumangalam", "Maduravoyal", "Koyambedu",
+         "Porur", "Velachery", "Adyar", "T. Nagar", "OMR", "ECR", "Sholinganallur", "Perungudi", "Medavakkam", "Tambaram", "Padur and Kelambakkam"]
 
 # key, slug, nav name, h1, title tag, meta description, tile, short line, form value
 SERVICES = [
