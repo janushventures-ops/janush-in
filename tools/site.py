@@ -12,7 +12,9 @@ BASE = "https://janush.in"
 SUPA_URL = "https://llivrngsbkmfjweovlyx.supabase.co"
 SUPA_KEY = "sb_publishable_lgMNohWjv1DP-BRNdBX_PQ_I7PYd75A"  # public by design; RPC validates + rate limits
 S = SITE
+ADDR = (f"{S['street']}, {S['city']} {S['pincode']}, {S['region']}" if not S['street'].startswith('[') else f"{S['city']}, {S['region']}")
 E = html.escape
+ADDR_PLACEHOLDER=True
 def ph(v): return v.startswith("[") or v.startswith("+9100") or v.startswith("9100")
 
 def L(path):
@@ -102,7 +104,7 @@ def head(title, desc, path, extra="", noindex=False, page="Home"):
 </head>
 <body data-page="{E(page)}">
 <a class="skip" href="#main">Skip to content</a>
-{'<div class="ph-note">Preview: items in [brackets] (phone, email, address) are placeholders to replace before launch.</div>' if MODE=='preview' else ''}
+
 {DEFS}
 """
 
@@ -125,7 +127,7 @@ def footer():
 <div class="cols">
 <div><a class="logo" href="{L('/')}" aria-label="{S['brand']} home">{LOGO_DARK}</a>
 <p style="margin-top:22px;max-width:38ch">Interior design and execution in Chennai. One team, one scope, one itemised quote.</p>
-<address>{S['street']}, {S['city']} {S['pincode']}, {S['region']}<br>{tel}<br><a href="mailto:{S['email']}">{S['email']}</a><br>{S['hours']}</address></div>
+<address>{ADDR}<br>{tel}<br><a href="mailto:{S['email']}">{S['email']}</a><br>{S['hours']}</address></div>
 <div><h4>Services</h4>{svc}</div>
 <div><h4>Company</h4><a href="{L('/about')}">About us</a><a href="{L('/projects')}">Projects</a><a href="{L('/faq')}">FAQ</a><a href="{L('/contact')}">Contact</a><a href="{S['sister'][1]}" rel="noopener">{S['sister'][0]}</a><a href="{L('/privacy')}">Privacy policy</a><a href="{L('/terms')}">Terms of use</a></div>
 </div>
@@ -369,7 +371,7 @@ ct += header("/contact") + f"""
 <div>{crumb_html([("Contact","/contact")])}
 <h1>Contact Janush Interiors</h1>
 <p class="lede">Call, WhatsApp or send the form. We reply within one working day and can plan a site visit anywhere in Chennai.</p></div>
-<dl class="facts"><div><dt>Phone</dt><dd><a href="tel:{S['phone_tel']}">{S['phone']}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{S['email']}">{S['email']}</a></dd></div><div><dt>Office</dt><dd>{S['street']}, {S['city']} {S['pincode']}</dd></div><div><dt>Hours</dt><dd>{S['hours']}</dd></div></dl>
+<dl class="facts"><div><dt>Phone</dt><dd><a href="tel:{S['phone_tel']}">{S['phone']}</a></dd></div><div><dt>Email</dt><dd><a href="mailto:{S['email']}">{S['email']}</a></dd></div><div><dt>Location</dt><dd>{ADDR}</dd></div><div><dt>Hours</dt><dd>{S['hours']}</dd></div></dl>
 </div></section>
 {quote("Request a quote","Tell us about your space and we will call you to plan a site visit.")}
 {areas_block()}

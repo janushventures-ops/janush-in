@@ -8,10 +8,10 @@ SITE = {
     "gstin": "33AAGCJ8879F1Z5",
     "city": "Chennai",
     "region": "Tamil Nadu",
-    "phone": "[PHONE]",           # TODO e.g. +91 98xxx xxxxx
-    "phone_tel": "+910000000000",  # TODO digits only with +91
-    "whatsapp": "910000000000",    # TODO digits only, no +
-    "email": "[EMAIL]",           # TODO e.g. hello@janush.in
+    "phone": "+91 97516 44579",
+    "phone_tel": "+919751644579",
+    "whatsapp": "919751644579",
+    "email": "janushventures@gmail.com",
     "street": "[Street address]", # TODO registered office street
     "pincode": "[PIN]",           # TODO
     "hours": "Monday to Saturday, 10 am to 7 pm",
